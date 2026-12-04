@@ -4,7 +4,7 @@
  *
  * Writes the single funniest one-line excuse a laptop gives for dying
  * at one percent battery, to $MAKEFUN_OUTPUT_DIR/entry.txt
- * (or /output when the variable is unset).
+ * (or /output when the variable is unset or empty).
  *
  * The line, and why it wins its duels:
  *   "One percent left. I'm spending it on this sentence instead of
@@ -44,7 +44,7 @@ function gateCheck(line: string): void {
 
 function main(): void {
   gateCheck(LINE);
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "/output";
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, "entry.txt");
   // No trailing newline: the gate counts characters, and ties break
